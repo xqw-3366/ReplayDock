@@ -72,8 +72,4 @@ dotnet build src/ReplayDock.App -c Release -p:Platform=x64 --no-restore
 - [上传 GitHub 与发布 EXE](docs/GITHUB_PUBLISH.zh-CN.md)
 - [第三方声明](THIRD_PARTY_NOTICES.md)
 
-## 来源与许可证
 
-产品思路参考[小唐的 Token（Renly1994）的 TimeGem](https://github.com/Renly1994/TimeGem)，采用独立 C# / WPF 实现，没有复制其源码或美术。TimeGem 本身已具备内存回录、硬件编码和快捷键直存，这些通用能力不是本项目的新发明。
-
-本项目原创部分使用 [MIT](LICENSE)；录制底层依赖 ScreenRecorderLib 7.0.1（MIT）。完整信息见 [NOTICE](NOTICE) 和第三方许可文件。重新发布时请保留这些声明。
