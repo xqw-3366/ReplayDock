@@ -1,0 +1,365 @@
+{
+  "hardware_preferred_720p": {
+    "dimensions": "1280x720",
+    "nativeRGB": {
+      "white": [
+        253,
+        253,
+        253
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        231,
+        0,
+        1
+      ],
+      "green": [
+        18,
+        255,
+        8
+      ],
+      "blue": [
+        1,
+        0,
+        243
+      ],
+      "gray128": [
+        126,
+        126,
+        126
+      ],
+      "cyan": [
+        19,
+        255,
+        251
+      ],
+      "gray32": [
+        30,
+        30,
+        30
+      ]
+    },
+    "finalRGB": {
+      "white": [
+        253,
+        253,
+        253
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        253,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        254,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        253
+      ],
+      "gray128": [
+        126,
+        126,
+        126
+      ],
+      "cyan": [
+        0,
+        252,
+        253
+      ],
+      "gray32": [
+        30,
+        30,
+        30
+      ]
+    },
+    "fullClipDecode": "passed",
+    "encodedPayloadUnchanged": true,
+    "encodedPayloadSha256": "87b5ae9ae0993c3691b14d0f7fc1b36d01e6ae02ccc5cafad28f8a713025f28b",
+    "decoderRecognizes": "tv, bt709",
+    "maxChannelError": 3
+  },
+  "software_720p": {
+    "dimensions": "1280x720",
+    "nativeRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        233,
+        0,
+        3
+      ],
+      "green": [
+        20,
+        255,
+        8
+      ],
+      "blue": [
+        1,
+        0,
+        245
+      ],
+      "gray128": [
+        129,
+        126,
+        130
+      ],
+      "cyan": [
+        23,
+        255,
+        254
+      ],
+      "gray32": [
+        31,
+        31,
+        31
+      ]
+    },
+    "finalRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        255,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        253,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        255
+      ],
+      "gray128": [
+        129,
+        126,
+        130
+      ],
+      "cyan": [
+        1,
+        253,
+        255
+      ],
+      "gray32": [
+        31,
+        31,
+        31
+      ]
+    },
+    "fullClipDecode": "passed",
+    "decoderRecognizes": "tv, bt709",
+    "maxChannelError": 2
+  },
+  "software_1080p": {
+    "dimensions": "1920x1080",
+    "nativeRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        233,
+        0,
+        3
+      ],
+      "green": [
+        20,
+        255,
+        8
+      ],
+      "blue": [
+        1,
+        0,
+        245
+      ],
+      "gray128": [
+        129,
+        126,
+        130
+      ],
+      "cyan": [
+        23,
+        255,
+        254
+      ],
+      "gray32": [
+        31,
+        31,
+        31
+      ]
+    },
+    "finalRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        255,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        253,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        255
+      ],
+      "gray128": [
+        129,
+        126,
+        130
+      ],
+      "cyan": [
+        1,
+        253,
+        255
+      ],
+      "gray32": [
+        31,
+        31,
+        31
+      ]
+    },
+    "fullClipDecode": "passed",
+    "decoderRecognizes": "tv, bt709",
+    "maxChannelError": 2
+  },
+  "software_sd_untagged_preserved": {
+    "dimensions": "640x480",
+    "nativeRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        255,
+        0,
+        1
+      ],
+      "green": [
+        1,
+        253,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        255
+      ],
+      "gray128": [
+        130,
+        127,
+        131
+      ],
+      "cyan": [
+        2,
+        254,
+        255
+      ],
+      "gray32": [
+        32,
+        32,
+        32
+      ]
+    },
+    "finalRGB": {
+      "white": [
+        255,
+        254,
+        255
+      ],
+      "black": [
+        0,
+        0,
+        0
+      ],
+      "red": [
+        255,
+        0,
+        1
+      ],
+      "green": [
+        1,
+        253,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        255
+      ],
+      "gray128": [
+        130,
+        127,
+        131
+      ],
+      "cyan": [
+        2,
+        254,
+        255
+      ],
+      "gray32": [
+        32,
+        32,
+        32
+      ]
+    },
+    "fullClipDecode": "passed",
+    "encodedPayloadUnchanged": true,
+    "encodedPayloadSha256": "b3a8f3b5170bec567d63b06cff4516076b3314ca5af0f5ed1c679530d218ca78",
+    "colorMetadataPolicy": "Unspecified SD conversion preserved; no BT709 assumption"
+  }
+}

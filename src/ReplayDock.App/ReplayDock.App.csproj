@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/ReplayDock.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>ReplayDock</AssemblyName>
+    <RootNamespace>ReplayDock</RootNamespace>
+    <PublishSingleFile>false</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Forms is used only for tray and monitor enumeration. WPF DPI belongs in the manifest. -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="ScreenRecorderLib" Version="7.0.1" /><ProjectReference Include="../ReplayDock.Core/ReplayDock.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" /><Using Remove="System.Drawing" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="ReplayDock.Legal.LICENSE.txt" />
+    <EmbeddedResource Include="../../NOTICE" LogicalName="ReplayDock.Legal.NOTICE.txt" />
+    <EmbeddedResource Include="../../THIRD_PARTY_NOTICES.md" LogicalName="ReplayDock.Legal.THIRD_PARTY_NOTICES.md" />
+    <EmbeddedResource Include="../../licenses/ScreenRecorderLib-LICENSE.txt" LogicalName="ReplayDock.Legal.ScreenRecorderLib-LICENSE.txt" />
+    <EmbeddedResource Include="../../licenses/dotnet-LICENSE.txt" LogicalName="ReplayDock.Legal.dotnet-LICENSE.txt" />
+    <EmbeddedResource Include="../../licenses/dotnet-THIRD-PARTY-NOTICES.txt" LogicalName="ReplayDock.Legal.dotnet-THIRD-PARTY-NOTICES.txt" />
+    <EmbeddedResource Include="../../licenses/windowsdesktop-LICENSE.txt" LogicalName="ReplayDock.Legal.windowsdesktop-LICENSE.txt" />
+  </ItemGroup>
+</Project>

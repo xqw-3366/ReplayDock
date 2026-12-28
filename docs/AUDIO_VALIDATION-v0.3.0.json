@@ -1,0 +1,52 @@
+{
+  "Passed": true,
+  "QuietAttenuationDb": [
+    -16.932030397184967,
+    -16.933223955826943
+  ],
+  "LoudChangeDb": [
+    -0.0009261637972753061,
+    0.0033897438319278384
+  ],
+  "HalfVolumeDb": [
+    -6.0134667916984075,
+    -6.012876358979675
+  ],
+  "DecodedFiles": 3,
+  "Source": "Owned window and synthetic process audio only; no microphone or device loopback",
+  "NativeCapture": [
+    {
+      "Name": "gate-off",
+      "Volume": 1,
+      "Gate": false,
+      "Packets": 144,
+      "MaxPeak": 0.017029328271746635,
+      "Updates": 0,
+      "Error": null
+    },
+    {
+      "Name": "gate-on",
+      "Volume": 1,
+      "Gate": true,
+      "Packets": 144,
+      "MaxPeak": 0.017029328271746635,
+      "Updates": 36,
+      "Error": null
+    },
+    {
+      "Name": "half-volume",
+      "Volume": 0.5,
+      "Gate": false,
+      "Packets": 144,
+      "MaxPeak": 0.008514664135873318,
+      "Updates": 0,
+      "Error": null
+    }
+  ],
+  "ReplayBufferExport": {
+    "ChecksPassed": 78,
+    "Decoded": true,
+    "Seconds": 1.4506666666666668,
+    "AudioRms": 0.010104772666217995
+  }
+}
