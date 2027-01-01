@@ -30,7 +30,7 @@ public static class AudioConfiguration
         {
             var id = string.IsNullOrEmpty(p.MicrophoneDevice) ? defaultInputId : p.MicrophoneDevice;
             if (string.IsNullOrEmpty(id) || !inputs.Any(x => x.DeviceId == id))
-                throw new InvalidOperationException("所选麦克风不可用。请连接设备，在设置中刷新麦克风列表并重新选择。");
+                throw new InvalidOperationException("所选麦克风不可用。请连接耳机，在设置中刷新麦克风列表并重新选择；若暂时不录人声，可关闭“录制麦克风”并保存设置后重试。Windows 隐私设置也需允许桌面应用访问麦克风。");
             sources.Add(new CaptureAudioSource(id) { Volume = Math.Clamp(p.MicrophoneVolume, 0, 200) / 100f, IsAudioCaptureEnabled = true });
         }
         return new AudioOptions { IsAudioEnabled = sources.Count > 0, AudioSources = sources, Bitrate = AudioBitrate.bitrate_192kbps, Channels = AudioChannels.Stereo };

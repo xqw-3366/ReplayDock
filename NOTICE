@@ -1,12 +1,5 @@
-ReplayDock / 回放坞 1.0.0
+ReplayDock / 回放坞 1.0.1
 Copyright (c) 2026 ReplayDock contributors
-
-Product inspiration:
-TimeGem by 小唐的 Token (Renly1994)
-https://github.com/Renly1994/TimeGem
-TimeGem is licensed under Apache License 2.0.
-No TimeGem source code, artwork, binaries, or assets are included in ReplayDock.
-This project is independently implemented and is not an official TimeGem release.
 
 Recording component:
 ScreenRecorderLib 7.0.1 by Sverre Kristoffer Skodje

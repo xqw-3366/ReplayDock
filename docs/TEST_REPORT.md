@@ -1,6 +1,27 @@
 # 测试记录
 
-版本：1.0.0 正式版。记录日期：2026-12-28。结果仅对应本次机器、源码与列出的配置，不代表所有网吧或游戏。
+版本：1.0.1 正式版。记录日期：2027-01-01。结果仅对应本次机器、源码与列出的配置，不代表所有网吧或游戏。
+
+## 1.0.1 本轮检查
+
+- Windows 11 x64 22631，SDK 10.0.405。Release x64 构建 0 警告、0 错误；核心 71 项检查通过，WPF 应用 81 项检查通过。
+- 新增 16 项检查：模拟 Windows 10 19041、Windows 11、旧版 Windows 10、错误架构、缺失 VC++、缺失 Media Foundation、同时缺失两类组件、嵌套组件加载异常、超时说明、诊断内容、默认麦克风缺失和播放设备缺失，以及真实 StartRecordingAsync 失败后的状态恢复、报告和日志落盘、错误窗口操作入口。
+- 真实失败流程使用一个隔离测试文件充当输出目录，在进入录屏初始化前触发异常。确认仍未录制、按钮恢复、错误卡片可见、诊断保存；该检查不捕获桌面、麦克风或系统声音。
+- 渲染并检查错误对话框、设置页、回放台和使用说明。正常界面的录屏参数和音频处理算法保持原实现；另加显式 --smoke-owned-window 路径，仅用于捕获程序自建窗口，不采集桌面或声音。
+- 修正旧许可回归检查中的过期文本预期，仍验证内嵌许可资源可读；第三方许可文件未移除。
+
+单文件复现：将旧 1.0.0 单 EXE 放在无相邻依赖文件的目录，通过 --smoke-test 和故意不可用的麦克风设备触发启动路径，出现 ScreenRecorderLib.dll 的 BadImageFormatException，尚未打开采集流。仅添加错误反馈而未修正打包的候选也复现。开启 IncludeAllContentForSelfExtract 后，使用全新解压缓存、无可用安装目录的 DOTNET_ROOT / DOTNET_ROOT_X64，实际录屏组件成功加载并抵达预期的麦克风校验，不再报组件加载异常。
+
+对最终 1.0.1 单 EXE 显式运行 Test-Portable.ps1 -MediaTests：仅捕获它创建的蓝色动态计数窗口，关闭麦克风和系统声音。录制约 9 秒时缓存收到 261 帧，连续保存两段实际约 3.7021 秒 / 1.7009 秒的 MP4，再停止，缓存归零。两段均用独立 FFmpeg 7.1 全段解码，退出码 0、无错误输出；提取一帧确认是自有测试窗口。FFmpeg 和测试录像不随产品分发。摘要见 PORTABLE_VALIDATION-v1.0.1.json。
+
+复现便携发布检查（需先关闭其他 ReplayDock 实例）：
+
+~~~powershell
+./scripts/PublishSingleFile.ps1
+./scripts/Test-Portable.ps1 -ExePath ./artifacts-single-file/ReplayDock-v1.0.1-win-x64/ReplayDock.exe -WorkRoot ./artifacts/portable-check -MediaTests
+~~~
+
+用户反馈的电脑为 Windows 10，尚无具体内部版本或现场异常。Windows 10 / 11 的版本及缺失组件分支属于注入条件测试，不是实际 Windows 10 或干净系统验证。旧单 EXE 的打包错误已在本机确认，但仍需对方试用新版以排除其他现场问题。
 
 ## 1.0.0 本轮检查
 

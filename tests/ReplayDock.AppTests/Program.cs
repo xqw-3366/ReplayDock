@@ -111,8 +111,8 @@ internal static class Program
                 Check(top == bottom && bottom.Y + save.ActualHeight <= page.ActualHeight + 1 && bottom.X + save.ActualWidth <= page.ActualWidth + 1, $"fixed save button stays visible at {size}");
             }
             Check(!Logical(main).OfType<TextBlock>().Any(x => x.Text == "关于这个项目" || x.Text == "网吧会话与保存"), "renamed storage and removed About");
-            AudioTests(); HotkeyTests(main, store);
-            Check(LicenseWindow.ReadNotices().Contains("Apache License 2.0") && LicenseWindow.ReadNotices().Contains("MIT License"), "single-file license resources are embedded");
+            AudioTests(); HotkeyTests(main, store); RecordingDiagnosticsTests.Run(Check, output);
+            Check(LicenseWindow.ReadNotices().Contains("ScreenRecorderLib") && LicenseWindow.ReadNotices().Contains("MIT License"), "single-file license resources are embedded");
             Check(store.Load().RunAtStartup == false, "disabled login startup never writes registration");
             Click(main, "RestoreDefaultsButton");
             Check(main.Draft.BufferSeconds == 180 && main.Draft.SaveSeconds == 180 && main.Draft.HotkeyKey == 0x58 && main.Draft.HotkeyModifiers == 3 && main.Draft.SystemAudio && main.Draft.MicrophoneEnabled && main.Draft.MicrophoneVolume == 100 && main.Draft.MicrophoneNoiseSuppression && main.Draft.OutputFolder == loaded.OutputFolder, "restore defaults keeps chosen storage and resets new controls");

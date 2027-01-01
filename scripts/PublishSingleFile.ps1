@@ -19,10 +19,11 @@ Push-Location $project
 try {
     & $DotnetPath restore src/ReplayDock.App --locked-mode -r win-x64 -p:Platform=x64 -p:SelfContained=true
     if($LASTEXITCODE -ne 0){throw 'Restore failed'}
-    & $DotnetPath publish src/ReplayDock.App -c Release -p:Platform=x64 -r win-x64 --self-contained true --no-restore -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -o $dest
+    & $DotnetPath publish src/ReplayDock.App -c Release -p:Platform=x64 -r win-x64 --self-contained true --no-restore -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -o $dest
     if($LASTEXITCODE -ne 0){throw 'Publish failed'}
     Get-ChildItem -LiteralPath $dest -File | Where-Object { $_.Name -ne 'ReplayDock.exe' } | Remove-Item -Force
     if(!(Test-Path -LiteralPath $exe)){throw '单文件发布缺少 ReplayDock.exe'}
+    & (Join-Path $PSScriptRoot 'Test-Portable.ps1') -ExePath $exe -WorkRoot (Join-Path $OutputRoot 'verification')
     Compress-Archive -LiteralPath $exe -DestinationPath $zip -CompressionLevel Optimal
     $hash=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
     [IO.File]::WriteAllText((Join-Path $OutputRoot 'SHA256SUMS.txt'),"$hash  $name/ReplayDock.exe"+[Environment]::NewLine)

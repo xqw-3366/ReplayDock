@@ -2,7 +2,7 @@
 
 面向网吧上机玩家的 Windows 即时回放工具。上机时手动开始回录，打出精彩操作后按 **Ctrl + Alt + X**，将最近一段画面保存为 MP4。
 
-**1.0.0 正式版。提供单 EXE 便携版；已完成本机桌面录制验证，尚未获得游戏厂商或反作弊白名单认证。**
+**1.0.1 正式版。修复单 EXE 版界面能打开但录屏组件无法加载的问题，增加启动环境检查和明确的录制失败提示。尚未获得游戏厂商或反作弊白名单认证。**
 
 ![麦克风音量与基础降噪](docs/images/audio.png)
 
@@ -35,6 +35,7 @@
 - 手动结束或达到会话时限后停止并清缓存；响应锁屏、休眠和会话断开事件。
 - 录制中关闭窗口可收起到托盘；托盘可保存、返回主界面、停止回录并退出。
 - 可选登录 Windows 时自动打开主界面，默认关闭；此选项不会自动开始回录。
+- 启动前检查基础运行组件，失败时显示原因并保留错误卡片；可复制或生成文本诊断报告，便于排查不同电脑上的录制故障。
 
 画质和帧率是目标配置，不保证繁忙机器达到标称数值。编码缓存上限不等于整个进程的内存上限。系统声音会包含经扬声器播放的语音聊天。
 
@@ -44,9 +45,11 @@
 
 - 目标系统：Windows 10 2004 / 11 x64，有可用的 Direct3D、桌面捕获和 H.264 媒体组件。
 - 已验证系统：Windows 11，系统内部版本 22631。本机结果不能代表全部网吧。
-- 单 EXE 版和完整便携包都自带 .NET 10 桌面运行时；无需安装 .NET SDK。单 EXE 首次启动会将内置运行库解压到 Windows 临时目录，退出后由系统清理；录制数据仍保存在 %LocalAppData%/ReplayDock 和你选择的录像目录。
+- 单 EXE 版和完整便携包都自带 .NET 10 桌面运行时；无需安装 .NET SDK。单 EXE 首次启动会将内置托管与原生组件释放到 Windows 临时目录中的运行时缓存，后续可能复用；退出不保证立即删除。配置、索引和日志在 %LocalAppData%/ReplayDock，录像在所选保存目录。
 - 原生组件需要 Microsoft Visual C++ 2015–2022 x64 运行库。如启动或开始录制时报告缺少组件，请由网吧管理员按[微软说明](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)安装[官方 x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)。
 - Windows N/KN 的媒体组件缺失、远程桌面、HDR、独占全屏、显卡驱动及多屏切换需要另外测试。
+
+如果点“开始回录”仍停留在待机，先查看错误弹窗。没有麦克风时，可在设置里关闭“录制麦克风”并保存，再回到桌面试录。使用说明 →“生成诊断报告”可打开包含 recording-diagnostics.txt 的目录；请将该文本和“桌面是否可录、游戏名称”一起反馈。报告不包含录像或音频，异常文字可能含本机路径，不会自动发送。
 
 它不注入游戏、不读写游戏内存、不安装驱动。**这些设计不能证明所有游戏允许它运行，也不能承诺不封号。** 进入游戏前查看官方规则；遇到警告、黑屏或拦截就停止使用并反馈。不要关闭反作弊或修改其保护来适配本工具。见[游戏兼容性说明](docs/GAMES_COMPATIBILITY.md)。
 
@@ -61,7 +64,7 @@ dotnet build src/ReplayDock.App -c Release -p:Platform=x64 --no-restore
 .\scripts\Publish.ps1
 ~~~
 
-发布脚本输出 artifacts 下的完整便携目录、ZIP 和 SHA-256。C++/CLI 组件采用目录分发，不支持随意把 EXE 单独拷走。构建脚本不会安装系统依赖。
+Publish.ps1 输出 artifacts 下的完整便携目录、ZIP 和 SHA-256，该目录版不能随意只拷走 EXE。PublishSingleFile.ps1 则生成可单独分发的单 EXE 并自动验证底层组件加载；它使用完整自解压以支持 C++/CLI，不把混合模式组件留在内存包里。构建脚本不会安装系统依赖。
 
 ## 文档
 
@@ -72,4 +75,6 @@ dotnet build src/ReplayDock.App -c Release -p:Platform=x64 --no-restore
 - [上传 GitHub 与发布 EXE](docs/GITHUB_PUBLISH.zh-CN.md)
 - [第三方声明](THIRD_PARTY_NOTICES.md)
 
+## 许可证与第三方组件
 
+ReplayDock 项目代码使用 [MIT](LICENSE) 许可证；录制底层依赖 ScreenRecorderLib 7.0.1（MIT）。完整版权与许可信息见 [NOTICE](NOTICE) 和第三方许可文件。重新发布时请保留这些声明。

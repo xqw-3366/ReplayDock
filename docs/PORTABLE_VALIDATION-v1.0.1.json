@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "owned_window": true,
+  "system_audio": false,
+  "before": {
+    "Seconds": 8.679733333333333,
+    "Bytes": 537425,
+    "VideoFrames": 261,
+    "TotalVideoFrames": 261
+  },
+  "after": {
+    "Seconds": 0,
+    "Bytes": 0,
+    "VideoFrames": 0,
+    "TotalVideoFrames": 0
+  },
+  "clips": [
+    {
+      "clip": "First",
+      "seconds": 3.7021333333333333,
+      "bytes": 237814,
+      "decode": "passed"
+    },
+    {
+      "clip": "Second",
+      "seconds": 1.7009333333333334,
+      "bytes": 114497,
+      "decode": "passed"
+    }
+  ]
+}

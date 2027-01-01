@@ -18,7 +18,7 @@ public sealed class CaptureService
     public string? LastError => lastError ?? microphoneGate?.Error ?? buffer?.Failure;
     public BufferStats Stats => buffer?.Stats ?? new(0, 0, 0, 0);
     public event Action<string>? Failed;
-    public async Task StartAsync(Preferences p)
+    public async Task StartAsync(Preferences p, IntPtr ownedTestWindow = default)
     {
         await lifecycle.WaitAsync();
         try
@@ -28,7 +28,11 @@ public sealed class CaptureService
             var screen = Screen.AllScreens.FirstOrDefault(x => x.DeviceName == p.DisplayDevice) ?? Screen.PrimaryScreen ?? throw new InvalidOperationException("没有可用显示器。");
             int maxH = p.Quality == "720p30" ? 720 : 1080; double ratio = Math.Min(1, Math.Min(maxH / (double)screen.Bounds.Height, (maxH * 16d / 9) / screen.Bounds.Width));
             int width = Math.Max(2, (int)(screen.Bounds.Width * ratio) / 2 * 2), height = Math.Max(2, (int)(screen.Bounds.Height * ratio) / 2 * 2);
-            var source = new DisplayRecordingSource(screen.DeviceName) { RecorderApi = p.CaptureApi == "WindowsGraphicsCapture" ? RecorderApi.WindowsGraphicsCapture : RecorderApi.DesktopDuplication, IsCursorCaptureEnabled = true, IsBorderRequired = true };
+            // The explicit smoke-test path captures only a window created by
+            // this process. Normal UI recording always uses the display.
+            RecordingSourceBase source = ownedTestWindow == IntPtr.Zero
+                ? new DisplayRecordingSource(screen.DeviceName) { RecorderApi = p.CaptureApi == "WindowsGraphicsCapture" ? RecorderApi.WindowsGraphicsCapture : RecorderApi.DesktopDuplication, IsCursorCaptureEnabled = true, IsBorderRequired = true }
+                : new WindowRecordingSource(ownedTestWindow) { IsCursorCaptureEnabled = false, IsBorderRequired = true };
             var options = new RecorderOptions
             {
                 SourceOptions = new SourceOptions { RecordingSources = [source] },

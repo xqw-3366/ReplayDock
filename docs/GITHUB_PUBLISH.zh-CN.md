@@ -1,37 +1,71 @@
-# 把项目作为自己的作品发布到 GitHub
+# 在 GitHub 网页更新 ReplayDock
 
-## v1.0.0 正式发布包
+## 本次版本：v1.0.1
 
-本版同时提供两种 Windows x64 便携方式：
+本版修复旧单 EXE 中录屏组件加载失败的问题，并增加错误弹窗、环境检查和诊断报告。保留现有 GitHub 仓库即可，先更新源码，再创建 v1.0.1 Release。
 
-- ReplayDock-v1.0.0-win-x64.exe：单文件版，直接双击即可运行，适合网吧临时使用。内置 .NET、WPF 和录制组件，首次启动可能短暂解压运行库；首次运行仍需要正常的 Windows 媒体组件和 VC++ x64 运行库。
-- ReplayDock-v1.0.0-win-x64.zip：完整便携包，包含 EXE、运行时、第三方许可、中文说明和校验文件，适合长期放在固定目录。
+已在 Windows 11 x64 本机用最终单 EXE 完成自有窗口录制、两次导出、停止清缓存和独立解码检查；反馈问题的 Windows 10 网吧电脑仍需复测。
 
-单文件版不把设置或录像写入 EXE 所在目录；设置在 %LocalAppData%/ReplayDock，录像按设置保存。
+## 第一步：更新仓库里的源码
 
-## 发布哪些文件
+1. 解压 ReplayDock-v1.0.1-source.zip，进入其中的 ReplayDock 文件夹。
+2. 在 GitHub 仓库主页选择 Code，再选 Add file → Upload files。
+3. 将解压后 ReplayDock 文件夹内的全部文件和文件夹拖进上传区域。README.md、Directory.Build.props、src、scripts 等应处于仓库根目录，不要多套一层 ReplayDock 文件夹。
+4. 包含 .github、.gitignore 等点开头项目，并保留原目录结构；不要把 src 里的文件拆散到根目录。
+5. 提交说明填写“修复单文件便携版录屏组件加载失败，更新至 v1.0.1”，再点 Commit changes。
 
-源码仓库使用 ReplayDock 源码目录中的文件，包含 src、tests、docs、scripts、.github、许可证和锁文件。不要把 bin、obj、运行时、测试录像或本机日志传入源码仓库。
+源码 ZIP 已排除 bin、obj、artifacts、EXE、运行时、测试录像和日志。可直接使用解压后的内容，无需从开发目录挑选文件。上传 ZIP 本身到 Code 页面不会让 GitHub 自动解压展示代码；应先在本机解压。
 
-单 EXE 和便携版 ZIP 都应放在仓库的 Releases 附件中，和 SHA256SUMS.txt 一起发布。ZIP 包含 EXE、DLL 与 .NET 运行时，不宜直接塞进 Git 源码历史。单 EXE 版便于网吧直接运行，仍需保留 SHA-256。
+## 第二步：新建 v1.0.1 发布
 
-## 作者和署名
+1. 等源码提交完成，在仓库右侧点 Releases → Draft a new release。
+2. 点 Choose a tag / Select tag，输入 v1.0.1，再选 Create new tag: v1.0.1 on publish。Target 选择刚才提交源码的分支，通常为 main。
+3. Release title 填写“ReplayDock v1.0.1｜便携版录屏修复”。
+4. 粘贴下面的发布说明。
+5. 在下方附件区逐个上传下表 4 个文件，等进度全部完成，再点 Publish release。正式版不用勾选 pre-release；如页面有 Set as the latest release，请勾选。
 
-当前原创代码作者字段为 ReplayDock contributors。可以在 LICENSE、NOTICE 和 Directory.Build.props 中将自己的姓名或 GitHub 名加入贡献者署名。保留 ScreenRecorderLib 的版权和完整 MIT 文件，也保留 TimeGem 的产品参考说明。
+| 附件 | 用途 |
+|---|---|
+| ReplayDock-v1.0.1-win-x64.exe | 单文件便携版，用户下载后直接运行 |
+| ReplayDock-v1.0.1-win-x64-single-exe.zip | 与上面同一 EXE 的压缩包，适合传给朋友；解压后运行 |
+| ReplayDock-v1.0.1-source.zip | 本版本源码备份，供下载研究与构建 |
+| SHA256SUMS-v1.0.1.txt | 上面 3 个附件的 SHA-256 校验值 |
 
-可以描述为“独立实现的网吧即时回放工具”，不宜声称所有底层录屏、编码算法均由自己发明。使用成熟开源依赖不影响把产品设计、整合、实现和验证作为作品展示。
+EXE 和 ZIP 应上传到 Releases 附件区。发布说明只是文字，不会自动附加文件。
 
-## 操作步骤
+## 可直接粘贴的发布说明
 
-1. 在 GitHub 新建自己的空仓库，名称可用 ReplayDock。
-2. 上传完整源码目录的内容，让 README.md 和 src 处于仓库根目录；同时包含 .github 工作流等点开头文件。
-3. 提交后查看 Actions 是否成功。CI 会构建普通便携包和单 EXE 包，但不会替你发布公开版本。
-4. 创建 v1.0.0 的正式 Release，将单 EXE、便携 ZIP 和 SHA256SUMS.txt 作为附件上传。
-5. 发布说明写明 Windows x64、单 EXE 可直接运行、完整 ZIP 需要保留 DLL、VC++ x64 依赖、未签名、游戏未认证等实际条件。
-6. 替换 README 中的截图、说明与后续联系方式时，请保持与程序实际行为一致。
+```markdown
+## ReplayDock v1.0.1
 
-本次只生成了正式版本地文件，没有登录 GitHub、创建远程仓库或替用户发布内容。
+本次主要修复单文件便携版“界面能打开，点击开始回录却没有开始录制”的问题。
 
-## 可用的项目简介
+### 修复与改进
+- 修复单 EXE 中底层录屏组件加载失败的问题，对外仍只需携带一个 EXE。
+- 开始回录失败时弹出具体原因，并在回放台保留错误提示。
+- 增加 Windows 版本、VC++ x64 运行库和媒体基础组件检查。
+- 支持复制诊断信息，方便反馈不同电脑上的使用问题。
+- 麦克风不可用时提供重新选择设备或关闭麦克风后重试的说明。
 
-回放坞 ReplayDock 是面向网吧上机玩家的 Windows 即时回放原型。使用 C# / WPF 构建界面，ScreenRecorderLib 接入 Windows 捕获和编码组件，在内存中循环保留已编码画面，按全局快捷键保存 MP4。包含停止回录清缓存、视频预览与多选删除、自定义快捷键、麦克风音量和基础降噪、保存限额、自动检查和自包含打包流程。当前已是正式版本号，但游戏兼容性与反作弊白名单尚未认证。单 EXE 解决的是文件携带问题，不等于游戏或网吧策略白名单。
+### 下载方式
+- 直接运行：下载 ReplayDock-v1.0.1-win-x64.exe。
+- 压缩包：下载 ReplayDock-v1.0.1-win-x64-single-exe.zip，解压后运行 ReplayDock.exe。
+- source.zip 是源码，普通用户无需下载。
+
+### 使用提示
+适用于 Windows 10 2004（内部版本 19041）及以上的 x64 系统，或 Windows 11 x64。程序自带 .NET 运行时，仍需系统提供正常的 VC++ x64、媒体组件和显卡驱动。
+
+首次运行可能需要短暂解压组件。请先在桌面测试录制和保存；如失败，可点击错误窗口中的“复制诊断信息”，或在使用说明中生成诊断报告。
+
+本版本已在 Windows 11 x64 完成自有窗口录制及视频解码验证。不同网吧、Windows 10 版本和游戏仍需实际测试，不保证所有环境均可使用，也没有获得游戏或反作弊白名单认证。
+```
+
+## 处理旧版
+
+可将 v1.0.0 发布说明开头补充为：“旧版单 EXE 存在录屏组件加载问题，请下载最新 v1.0.1。”避免用户继续下载旧单 EXE。已有旧源码、标签和发布历史可以保留。
+
+## 作者和许可
+
+当前原创代码作者字段为 ReplayDock contributors。可在 LICENSE、NOTICE 和 Directory.Build.props 中将自己的姓名或 GitHub 名加入贡献者署名。保留 ScreenRecorderLib 和 .NET 等实际依赖的版权与许可文件。
+
+本指南只描述网页操作。本地生成文件不代表已替用户上传或发布到 GitHub。

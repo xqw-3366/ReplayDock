@@ -39,6 +39,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private Task? stopping;
     private DateTime lastLibraryRefresh = DateTime.MinValue;
     public string Notice { get; private set; } = "尚未录制。先检查显示器与保存位置，再开始回录。";
+    public string VersionLabel => typeof(MainWindow).Assembly.GetName().Version?.ToString(3) + "  正式版";
+    public string? CaptureProblem { get; private set; }
+    public Visibility CaptureProblemVisibility => CaptureProblem == null ? Visibility.Collapsed : Visibility.Visible;
     public List<ClipItem> Clips { get; private set; } = [];
     public IEnumerable<ClipItem> RecentClips => Clips.Take(2);
     public string SelectionLabel => $"已选择 {ClipList?.SelectedItems.Count ?? 0} 个 · 可按 Ctrl 多选";
@@ -131,11 +134,24 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         if (tray != null) tray.Text = Capture.IsRunning ? "回放坞 · 正在回录" : "回放坞 · 尚未录制";
     }
     private void SetNotice(string s) { Notice = s; Update(); }
-    public async Task StartRecordingAsync()
+    public async Task StartRecordingAsync(IntPtr ownedTestWindow = default)
     {
-        if (operating || stopping != null || Capture.IsRunning) return; operating = true; SetNotice("正在初始化屏幕捕获和编码器…");
-        try { ClipLibrary.CheckSpace(Active.OutputFolder, 1048576, Active.LibraryLimitGiB); await Capture.StartAsync(Active); SetNotice("正在回录整块显示器。弹窗、聊天与电脑播放的声音也可能被录入。"); }
-        catch (Exception e) { App.Log(e); SetNotice("无法开始：" + e.Message + " 可尝试另一种捕获方式，并检查显卡驱动与媒体组件。"); throw; }
+        if (operating || stopping != null || Capture.IsRunning) return; operating = true; CaptureProblem = null; SetNotice("正在初始化屏幕捕获和编码器…");
+        try
+        {
+            RecordingDiagnostics.Save(Active, "正在检查启动环境");
+            RecordingDiagnostics.EnsureSupported();
+            ClipLibrary.CheckSpace(Active.OutputFolder, 1048576, Active.LibraryLimitGiB);
+            await Capture.StartAsync(Active, ownedTestWindow);
+            RecordingDiagnostics.Save(Active, "已开始回录");
+            SetNotice("正在回录整块显示器。弹窗、聊天与电脑播放的声音也可能被录入。");
+        }
+        catch (Exception e)
+        {
+            App.Log(e); CaptureProblem = RecordingDiagnostics.Describe(e);
+            RecordingDiagnostics.Save(Active, "无法开始回录", e);
+            SetNotice("回录未启动：" + CaptureProblem); throw;
+        }
         finally { operating = false; Update(); }
     }
     public Task StopRecordingAsync(string reason = "已停止回录，未保存缓存已清空。已保存的录像保留。") => stopping ??= StopCoreAsync(reason);
@@ -249,7 +265,29 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
     private void NavClick(object sender, RoutedEventArgs e) => SelectPage(int.Parse((string)((Button)sender).Tag));
     private void SettingsClick(object s, RoutedEventArgs e) => SelectPage(2); private void LibraryClick(object s, RoutedEventArgs e) => SelectPage(1);
-    private async void ToggleCaptureClick(object s, RoutedEventArgs e) { if (Capture.IsRunning) await StopRecordingAsync(); else try { await StartRecordingAsync(); } catch { } }
+    private async void ToggleCaptureClick(object s, RoutedEventArgs e)
+    {
+        if (Capture.IsRunning) await StopRecordingAsync();
+        else try { await StartRecordingAsync(); }
+        catch (Exception error) { ShowCaptureError(error); }
+    }
+    private void ShowCaptureError(Exception? error = null) => new CaptureErrorWindow(CaptureProblem ?? "未能开始回录，请查看诊断报告。",
+        RecordingDiagnostics.BuildReport(Active, "无法开始回录", error)) { Owner = this }.ShowDialog();
+    private void CaptureErrorDetailsClick(object s, RoutedEventArgs e)
+    {
+        string report;
+        try { report = File.ReadAllText(Path.Combine(App.DataDirectory, RecordingDiagnostics.ReportName)); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { report = RecordingDiagnostics.BuildReport(Active, CaptureProblem ?? "诊断报告"); }
+        new CaptureErrorWindow(CaptureProblem ?? "请查看诊断信息。", report) { Owner = this }.ShowDialog();
+    }
+    private void GenerateDiagnosticsClick(object s, RoutedEventArgs e)
+    {
+        // Preserve the last failure and its native exception details until the
+        // next recording attempt; generating a report must not erase evidence.
+        if (CaptureProblem == null) RecordingDiagnostics.Save(Active, Capture.IsRunning ? "正在回录" : "尚未开始回录");
+        OpenDataClick(s, e);
+        SetNotice("诊断报告为 " + RecordingDiagnostics.ReportName + "，请将该文本文件反馈给开发者。报告不包含录像或音频。");
+    }
     private async void SaveClipClick(object s, RoutedEventArgs e) => await SaveReplayAsync(); private async void EndSessionClick(object s, RoutedEventArgs e) => await StopRecordingAsync();
     private void OpenFolderClick(object s, RoutedEventArgs e) { try { Directory.CreateDirectory(Active.OutputFolder); Process.Start(new ProcessStartInfo(Active.OutputFolder) { UseShellExecute = true }); } catch (Exception x) { SetNotice(x.Message); } }
     private void OpenDataClick(object s, RoutedEventArgs e) { Directory.CreateDirectory(store.DirectoryPath); Process.Start(new ProcessStartInfo(store.DirectoryPath) { UseShellExecute = true }); }

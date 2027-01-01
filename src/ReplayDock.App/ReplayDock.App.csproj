@@ -12,6 +12,9 @@
     <RootNamespace>ReplayDock</RootNamespace>
     <PublishSingleFile>false</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- ScreenRecorderLib is C++/CLI. Loading it from the in-memory managed
+         bundle fails only when recording starts. Extract managed files too. -->
+    <IncludeAllContentForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeAllContentForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <PublishTrimmed>false</PublishTrimmed>
     <!-- Forms is used only for tray and monitor enumeration. WPF DPI belongs in the manifest. -->
